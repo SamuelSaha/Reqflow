@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { FileText, CheckSquare, LayoutDashboard, Wallet, FlaskConical, Calendar, Settings, Building2, Menu, Package, Receipt } from "lucide-react";
+import { FileText, CheckSquare, LayoutDashboard, Wallet, FlaskConical, Calendar, Settings, Building2, Menu, Package, Receipt, Building } from "lucide-react";
 import { Toaster } from "sonner";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { useNavigationPrefetch } from "@/hooks/useNavigationPrefetch";
@@ -36,6 +36,7 @@ const navItems = [
   { href: "/dashboard/approvals", label: "Approvals", icon: CheckSquare, exact: false },
   { href: "/dashboard/trials", label: "Trials", icon: FlaskConical, exact: false },
   { href: "/dashboard/renewals", label: "Renewals", icon: Calendar, exact: false },
+  { href: "/dashboard/renewal-desk", label: "Renewal Desk", icon: Building, exact: false },
   { href: "/dashboard/budgets", label: "Budgets", icon: Wallet, exact: false },
   { href: "/dashboard/subscriptions", label: "Subscriptions", icon: Package, exact: false },
   { href: "/dashboard/invoices", label: "Invoices", icon: Receipt, exact: false },
@@ -210,6 +211,7 @@ function useNavigationPrefetchOnMount(
     "/dashboard/approvals": ["/dashboard/requests", "/dashboard/trials"],
     "/dashboard/trials": ["/dashboard/approvals", "/dashboard/renewals"],
     "/dashboard/renewals": ["/dashboard/trials", "/dashboard/subscriptions"],
+    "/dashboard/renewal-desk": ["/dashboard/renewal-desk/atelier-martin", "/dashboard/renewals"],
     "/dashboard/budgets": ["/dashboard/settings/budgets", "/dashboard/subscriptions"],
     "/dashboard/subscriptions": ["/dashboard/budgets", "/dashboard/invoices"],
     "/dashboard/invoices": ["/dashboard/subscriptions", "/dashboard/vendors"],

@@ -1,17 +1,33 @@
-import { Suspense } from 'react';
+import type { Metadata } from "next";
 
-// Marketing components
-import { MarketingNav } from '@/components/marketing/nav/MarketingNav';
-import { HeroRefined } from '@/components/marketing/hero/HeroRefined';
-import { ProblemSection } from '@/components/marketing/sections/ProblemSection';
-import { ProductFlow } from '@/components/marketing/sections/ProductFlow';
-import { FinalCTA } from '@/components/marketing/sections/FinalCTA';
-import { MarketingFooter } from '@/components/marketing/footer/MarketingFooter';
-import { MobileStickyCTA } from '@/components/marketing/MobileStickyCTA';
+import { RenewalDeskLanding } from "@/components/marketing/renewal-desk/RenewalDeskLanding";
 
-/**
- * JSON-LD structured data for SEO
- */
+const description =
+  "Know what your clients will pay for again before it's too late to change it. Reqflow Renewal Desk puts each client's contract register and spend export into one review.";
+
+export const metadata: Metadata = {
+  title: "Reqflow Renewal Desk for French fractional CFOs",
+  description,
+  keywords: [
+    "renewal desk",
+    "contract renewal tracking",
+    "fractional CFO France",
+    "notice deadline tracking",
+    "SaaS spend review",
+  ],
+  openGraph: {
+    title: "Reqflow Renewal Desk for French fractional CFOs",
+    description,
+    url: "/",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Reqflow Renewal Desk for French fractional CFOs",
+    description,
+  },
+};
+
 function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script
@@ -22,61 +38,38 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
 }
 
 export default function ReqflowLanding() {
-  const baseUrl = 'https://reqflow.com';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://reqflow.com";
 
   return (
     <>
-      {/* Structured Data */}
       <JsonLd
         data={{
-          '@context': 'https://schema.org',
-          '@type': 'Organization',
-          name: 'Reqflow',
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Reqflow",
           url: baseUrl,
           logo: `${baseUrl}/logo.png`,
-          description:
-            'Procurement software for teams of 5-50. Track SaaS spend, catch duplicates, never miss renewals.',
+          description,
         }}
       />
       <JsonLd
         data={{
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
-          name: 'Reqflow',
-          applicationCategory: 'BusinessApplication',
-          applicationSubCategory: 'Procurement Software',
-          operatingSystem: 'Web',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-            description: 'Free during early access',
-            availability: 'https://schema.org/InStock',
-          },
-          description:
-            'Procurement software for teams of 5-50. Track SaaS spend, catch duplicates, never miss renewals.',
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "Reqflow Renewal Desk",
+          applicationCategory: "BusinessApplication",
+          applicationSubCategory: "Renewal Management Software",
+          operatingSystem: "Web",
+          description,
           featureList: [
-            'Smart Intake with AI-powered forms',
-            'Approval Workflows with Slack integration',
-            'Budget Tracking with enforcement',
-            'Renewal Tracking with notice-window alerts',
+            "Client contract register and spend export review",
+            "Notice deadline and verbatim clause evidence",
+            "Verification states for missing or incomplete records",
+            "Renewal decision owner, reason and internal approval",
           ],
         }}
       />
-
-      {/* Page */}
-      <main id="main-content">
-        <MarketingNav />
-        <HeroRefined />
-        <ProblemSection />
-        <ProductFlow />
-        <FinalCTA />
-        <MarketingFooter />
-      </main>
-
-      <Suspense fallback={null}>
-        <MobileStickyCTA />
-      </Suspense>
+      <RenewalDeskLanding />
     </>
   );
 }
